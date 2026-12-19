@@ -1,0 +1,96 @@
+# Bulut (sunucu) kurulumu: Keycloak + PostgreSQL + Uygulama A/B + Caddy (otomatik HTTPS)
+# Hazırlık:   python3 deploy/hazirla.py ALAN_ADI      (deploy/.env ve deploy/import/ üretir)
+# Çalıştırma: cd deploy && docker compose up -d --build
+#
+# Dışarıya yalnızca Caddy açılır: 443 -> Keycloak, 5001 -> Uygulama A, 5002 -> Uygulama B,
+# 80 -> Let's Encrypt sertifika doğrulaması ve HTTPS'e yönlendirme.
+
+services:
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: keycloak
+      POSTGRES_USER: keycloak
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U keycloak"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  keycloak:
+    image: keycloak/keycloak:26.8
+    restart: unless-stopped
+    # start: üretim modu (start-dev değil). HTTPS'i önündeki Caddy yapar, Keycloak içeride HTTP konuşur.
+    command: ["start", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_ADMIN_USER}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD}
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: ${DB_PASSWORD}
+      KC_HOSTNAME: https://${ALAN_ADI}   # issuer: https://ALAN_ADI/realms/proje
+      KC_HTTP_ENABLED: "true"            # Caddy -> Keycloak arası iç ağda HTTP
+      KC_PROXY_HEADERS: xforwarded       # Caddy'nin X-Forwarded-* başlıklarına güven
+      KC_HEALTH_ENABLED: "true"
+    volumes:
+      - ./import:/opt/keycloak/data/import:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  uygulama-a:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.uygulama
+      args: { KLASOR: uygulama-a, PORT: "5001" }
+    restart: unless-stopped
+    environment:
+      UYGULAMA_URL: https://${ALAN_ADI}:5001
+      DIGER_UYGULAMA_URL: https://${ALAN_ADI}:5002
+      KEYCLOAK_ISSUER: https://${ALAN_ADI}/realms/proje
+      CLIENT_SECRET: ${A_SIRRI}
+      FLASK_SECRET_KEY: ${A_FLASK_ANAHTARI}
+
+  uygulama-b:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.uygulama
+      args: { KLASOR: uygulama-b, PORT: "5002" }
+    restart: unless-stopped
+    environment:
+      UYGULAMA_URL: https://${ALAN_ADI}:5002
+      DIGER_UYGULAMA_URL: https://${ALAN_ADI}:5001
+      KEYCLOAK_ISSUER: https://${ALAN_ADI}/realms/proje
+      CLIENT_SECRET: ${B_SIRRI}
+      FLASK_SECRET_KEY: ${B_FLASK_ANAHTARI}
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "5001:5001"
+      - "5002:5002"
+    environment:
+      ALAN_ADI: ${ALAN_ADI}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data      # sertifikalar burada saklanır
+      - caddy_config:/config
+    networks:
+      default:
+        # Uygulamalar Keycloak'a da https://ALAN_ADI üzerinden ulaşır (issuer aynı olmalı).
+        # Bu takma ad sayesinde bu istek internete çıkmadan doğrudan Caddy'ye gider.
+        aliases:
+          - ${ALAN_ADI}
+
+volumes:
+  pgdata:
+  caddy_data:
+  caddy_config:

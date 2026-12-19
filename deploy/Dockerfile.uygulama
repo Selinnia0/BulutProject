@@ -1,0 +1,12 @@
+# Uygulama A ve B için ortak imaj. Hangi uygulamanın paketleneceği KLASOR ile seçilir.
+FROM python:3.13-slim
+WORKDIR /app
+COPY requirements.txt .
+# gunicorn: Flask'ın geliştirme sunucusu yerine üretimde kullanılan web sunucusu
+RUN pip install --no-cache-dir -r requirements.txt gunicorn==23.0.0
+ARG KLASOR
+ARG PORT
+COPY ${KLASOR}/app.py .
+ENV PORT=${PORT}
+# Tek işçi (-w 1): oturumlar uygulamanın belleğinde tutulduğu için tüm istekler aynı süreçte olmalı.
+CMD gunicorn -w 1 --threads 8 -b 0.0.0.0:${PORT} app:app

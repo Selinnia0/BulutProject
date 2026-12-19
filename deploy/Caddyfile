@@ -1,0 +1,14 @@
+# Caddy: alan adı için Let's Encrypt'ten otomatik HTTPS sertifikası alır ve yeniler.
+# Aynı sertifika üç portta da kullanılır.
+
+{$ALAN_ADI} {
+	reverse_proxy keycloak:8080
+}
+
+{$ALAN_ADI}:5001 {
+	reverse_proxy uygulama-a:5001
+}
+
+{$ALAN_ADI}:5002 {
+	reverse_proxy uygulama-b:5002
+}
