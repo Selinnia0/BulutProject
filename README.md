@@ -4,7 +4,7 @@ OAuth2 / OpenID Connect ve JWT tabanlı, iki faktörlü doğrulama (TOTP) destek
 
 > Bu README aynı zamanda **Bulut Bilişim dersi proje raporudur**.
 >
-> Hazırlayan: Esma Selin Sağlam-231118010 · Teslim: 16 Aralık 2026
+> Hazırlayan: Esma Selin Sağlam-231118010
 
 **İçindekiler:** [1. Amaç](#1-amaç) · [2. Mimari](#2-mimari) · [3. Kurulum](#3-kurulum) · [4. Güvenlik](#4-güvenlik-ayarları) · [5. Testler](#5-testler) · [6. Sonuçlar](#6-sonuçlar) · [7. Demo videosu](#7-demo-videosu) · [8. Bulut kaynaklarının silinmesi](#8-bulut-kaynaklarının-silinmesi) · [9. Kaynakça](#9-kaynakça)
 
@@ -298,19 +298,7 @@ _(Ekran görüntüleri `docs/ekran/` klasörüne eklenecek ve aşağıdaki satı
 Proje kapsamında Keycloak tabanlı merkezi bir kimlik doğrulama servisi kuruldu. Bu servis iki faktörlü doğrulamayı zorunlu kılıyor, iki ayrı uygulamaya tek oturumla giriş ve ortak çıkış sağlıyor ve Azure'da HTTPS ile çalışıyor. Uygulamalar kullanıcı şifresini hiç görmüyor, yalnızca imzası doğrulanmış JWT'lere güveniyor. Bütün akış otomatik testlerle üç ayrı ortamda doğrulandı. Böylece kimlik doğrulamanın uygulamalardan ayrılmasının güvenlik ve yönetim açısından sağladığı fayda, çalışan bir sistem üzerinde gösterilmiş oldu.
 
 ## 7. Demo videosu
-_(Video linki eklenecek.)_
-
-Videoda izlenecek sıra (8–10 dakika):
-
-1. Projenin amacı ve mimari diyagram (Şekil 1)
-2. Azure portalı: sanal makine, kaynak grubu, bütçe uyarısı
-3. Uygulama A'ya giriş: Keycloak sayfası, şifre, TOTP kurulumu (telefonda Google Authenticator)
-4. A'nın profil sayfasında JWT içeriği ve roller
-5. Uygulama B'ye şifresiz geçiş (SSO)
-6. `ayse` ile `/yonetim` sayfasına giriş, `mehmet` ile 403
-7. A'dan çıkış ve B'nin de oturumunun kapanması (ortak çıkış)
-8. Otomatik testin Azure'a karşı çalıştırılması (10/10)
-9. Kaynakların silinmesi (veya silineceğinin gösterilmesi)
+https://youtu.be/And0ezLbUXg
 
 ## 8. Bulut kaynaklarının silinmesi
 _(Demo videosundan sonra yapılacak ve buraya tarih ile ekran görüntüsü eklenecek.)_
