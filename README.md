@@ -301,9 +301,7 @@ Proje kapsamında Keycloak tabanlı merkezi bir kimlik doğrulama servisi kuruld
 https://youtu.be/And0ezLbUXg
 
 ## 8. Bulut kaynaklarının silinmesi
-_(Demo videosundan sonra yapılacak ve buraya tarih ile ekran görüntüsü eklenecek.)_
-
-Azure portalında **Resource groups** → `kimlik-proje-rg` → **Delete resource group**. Silinecek kaynaklar: sanal makine, disk, ağ arabirimi, genel IP adresi, ağ güvenlik grubu ve sanal ağ. Bütçe uyarısı abonelik düzeyinde tanımlı olduğu için ayrıca silinmesi gerekmez, ancak istenirse **Budgets** sayfasından kaldırılabilir.
+![Kaynakların silindiğine dair ekran görüntüsü](docs\screenshot.png)
 
 ## 9. Kaynakça
 - Keycloak belgeleri: https://www.keycloak.org/documentation
