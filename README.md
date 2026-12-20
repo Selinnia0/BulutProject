@@ -292,6 +292,8 @@ https://youtu.be/And0ezLbUXg
 ## 8. Bulut kaynaklarının silinmesi
 ![Kaynakların silindiğine dair ekran görüntüsü](docs\screenshot.png)
 
+_Şekil 2: Kaynakların silindiğine dair ekran görüntüsü._
+
 ## 9. Kaynakça
 - Keycloak belgeleri: https://www.keycloak.org/documentation
 - RFC 6749: The OAuth 2.0 Authorization Framework
