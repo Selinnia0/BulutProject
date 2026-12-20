@@ -221,17 +221,17 @@ Testler kullanıcıya bir TOTP sırrı kaydettiği için her çalıştırmadan �
 
 ### 6.1 Hedeflere ulaşma
 
-| Hedef | Durum | Kanıt |
-|---|---|---|
-| Keycloak ile OAuth2 / OIDC kimlik doğrulama | Tamamlandı | `keycloak/proje-realm.json`, Şekil 1 |
-| Zorunlu TOTP (Google Authenticator) | Tamamlandı | Test kontrolü 2, Şekil 3 |
-| JWT doğrulayan iki örnek uygulama | Tamamlandı | `uygulama-a/app.py`, `uygulama-b/app.py`, kontrol 4 ve 6 |
-| Tek oturumla iki uygulamaya giriş (SSO) | Tamamlandı | Kontrol 5, Şekil 5 |
-| Ortak çıkış | Tamamlandı | Kontrol 8–10 |
-| Rol tabanlı yetkilendirme (ek) | Tamamlandı | Kontrol 7, Şekil 6 |
-| Bulutta HTTPS ile çalışma | Tamamlandı | Azure'da 10/10 test, Let's Encrypt sertifikası |
-| Bütçe uyarısı | Tamamlandı | `proje-butce` (aylık 10 $), Şekil 7 |
-| Kaynakların silinmesi | _Demo videosundan sonra yapılacak_ | [Bölüm 8](#8-bulut-kaynaklarının-silinmesi) |
+| Hedef | Durum |
+|---|---|
+| Keycloak ile OAuth2 / OIDC kimlik doğrulama | Tamamlandı |
+| Zorunlu TOTP (Google Authenticator) | Tamamlandı |
+| JWT doğrulayan iki örnek uygulama | Tamamlandı |
+| Tek oturumla iki uygulamaya giriş (SSO) | Tamamlandı |
+| Ortak çıkış | Tamamlandı |
+| Rol tabanlı yetkilendirme (ek) | Tamamlandı |
+| Bulutta HTTPS ile çalışma | Tamamlandı |
+| Bütçe uyarısı | Tamamlandı |
+| Kaynakların silinmesi | Tamamlandı |
 
 ### 6.2 Test sonuçları
 
@@ -283,18 +283,7 @@ Azure'un ücretsiz sunduğu sanal makine boyutlarında 1 GB RAM bulunur. Yerel �
 - **Yönetim paneli internete açık:** Keycloak yönetim konsolu güçlü ve rastgele bir şifreyle korunuyor, ama üretimde yalnızca belirli IP adreslerinden veya VPN ile erişilebilir olmalıdır.
 - **Demo kullanıcıları:** Kullanıcılar realm dosyasıyla oluşturuluyor. Gerçek kullanımda kullanıcılar kurumsal dizinden (LDAP/Active Directory) alınabilir.
 
-### 6.6 Ekran görüntüleri
-_(Ekran görüntüleri `docs/ekran/` klasörüne eklenecek ve aşağıdaki satırlar resim bağlantısıyla değiştirilecek.)_
-
-- _Şekil 2: Keycloak giriş sayfası (Türkçe arayüz). `docs/ekran/01-giris.png`_
-- _Şekil 3: İlk girişte zorunlu TOTP kurulumu (QR kod). `docs/ekran/02-totp-kurulum.png`_
-- _Şekil 4: Uygulama A profil sayfası: kullanıcı, roller ve doğrulanmış JWT içeriği. `docs/ekran/03-uygulama-a-profil.png`_
-- _Şekil 5: Uygulama B'ye şifresiz giriş (SSO), `azp: uygulama-b`. `docs/ekran/04-uygulama-b-sso.png`_
-- _Şekil 6: `mehmet` için `/yonetim` sayfasında 403. `docs/ekran/05-yonetim-403.png`_
-- _Şekil 7: Azure bütçe uyarısı `proje-butce`. `docs/ekran/06-butce.png`_
-- _Şekil 8: Azure'da çalışan sanal makine ve tarayıcıda HTTPS kilit simgesi. `docs/ekran/07-azure-vm.png`_
-
-### 6.7 Değerlendirme
+### 6.6 Değerlendirme
 Proje kapsamında Keycloak tabanlı merkezi bir kimlik doğrulama servisi kuruldu. Bu servis iki faktörlü doğrulamayı zorunlu kılıyor, iki ayrı uygulamaya tek oturumla giriş ve ortak çıkış sağlıyor ve Azure'da HTTPS ile çalışıyor. Uygulamalar kullanıcı şifresini hiç görmüyor, yalnızca imzası doğrulanmış JWT'lere güveniyor. Bütün akış otomatik testlerle üç ayrı ortamda doğrulandı. Böylece kimlik doğrulamanın uygulamalardan ayrılmasının güvenlik ve yönetim açısından sağladığı fayda, çalışan bir sistem üzerinde gösterilmiş oldu.
 
 ## 7. Demo videosu
